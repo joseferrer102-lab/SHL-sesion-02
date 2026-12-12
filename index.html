@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 02: Accidentes de Trabajo, Actos y Condiciones Inseguras (Edición Accesible ACACIA / UDL)</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: texturas, bordes, símbolos y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 0.65rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* Bloques destacados con bordes y etiquetas textuales (nunca solo color) */
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-legal {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        /* Cadena causal de secuencia lógica */
+        .causal-chain {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 1.25rem 0;
+        }
+        .causal-node {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--brand-primary);
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            flex: 1 1 160px;
+            text-align: center;
+        }
+        .causal-arrow {
+            font-weight: 700;
+            font-size: 1.3em;
+            color: var(--brand-acacia);
+        }
+
+        /* Pirámide de Bird Interactiva y Accesible (Con tramas, números y roles ARIA) */
+        .bird-pyramid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 1.5rem 0;
+        }
+
+        .bird-tier {
+            background-color: var(--bg-primary);
+            border: 3px solid var(--brand-primary);
+            border-radius: 8px;
+            padding: 0.9rem 1.2rem;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.92em;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.15s;
+        }
+
+        .bird-tier:hover, .bird-tier:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+            background-color: var(--bg-accent);
+        }
+
+        .bird-tier.selected {
+            background-color: var(--status-ok-bg);
+            border-color: var(--brand-acacia);
+            border-width: 4px;
+        }
+
+        .bird-num {
+            display: inline-block;
+            min-width: 3.5rem;
+            text-align: center;
+            padding: 0.3rem 0.6rem;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            font-weight: 700;
+            border-radius: 6px;
+        }
+
+        [data-theme="high-contrast"] .bird-num,
+        [data-theme="dark"] .bird-num {
+            color: #000000;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Clasificador Interactivo Acto vs Condición Insegura */
+        .classifier-item {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .classifier-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 0.75rem;
+        }
+
+        .btn-choice {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--brand-primary);
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.9em;
+            cursor: pointer;
+        }
+
+        .btn-choice:hover, .btn-choice:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-choice.is-correct {
+            background-color: var(--status-ok-bg);
+            border: 3px solid var(--status-ok-border);
+        }
+
+        .btn-choice.is-incorrect {
+            background-color: var(--status-warn-bg);
+            border: 3px dashed var(--status-warn-border);
+        }
+
+        /* Escenarios y Formularios ADA 2 / Dinámica 02 */
+        .scenario-box {
+            border: 3px solid var(--brand-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.75rem;
+            background-color: var(--bg-secondary);
+        }
+
+        figure.scene-description {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.15rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        figure.scene-description figcaption {
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .field-block {
+            margin-bottom: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        select, textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95em;
+        }
+
+        select:focus, textarea:focus, input[type="text"]:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.65rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+            .bird-tier { width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 02</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Progreso de módulos de la Sesión 02">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad I · Sesión 02 · Facultad de Química · UADY</span>
+            <h1>Accidentes de Trabajo: Actos y Condiciones Inseguras</h1>
+            <p>
+                Recurso didáctico interactivo configurado bajo criterios de accesibilidad digital (tipografía sin gracias, alto contraste independiente del color, tablas simples bidimensionales, descripciones alternativas completas y navegación integral por teclado).
+            </p>
+        </header>
+
+        <!-- Navegación entre las 6 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 02 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Objetivo y Marco Legal</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Actos y Condiciones</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Prevención y Bird</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Ejercicio 02: Videos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. ADA 2: Casos Reales</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Guía ACACIA y Contacto</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: OBJETIVO, DEFINICIÓN DE ACCIDENTE Y MARCO LEGAL (LFT ART. 474)
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>1. Objetivo de Aprendizaje de la Sesión 02</h2>
+                <div class="callout-box">
+                    <p>
+                        Al finalizar la sesión, el estudiante será capaz de diferenciar <strong>Accidentes de trabajo: Actos y condiciones inseguras</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Definición General de Accidente y Cadena Causal</h2>
+                <p>
+                    Un <strong>accidente</strong> es un suceso provocado por una acción violenta y repentina ocasionada por un agente externo involuntario, generando afectaciones en tres dimensiones: <strong>Personal, Material y Ambiental</strong>.
+                </p>
+
+                <h3>Secuencia Lógica de Materialización</h3>
+                <div class="causal-chain" role="list" aria-label="Secuencia lógica desde peligro hasta daño">
+                    <div class="causal-node" role="listitem">1. Peligro</div>
+                    <span class="causal-arrow" aria-hidden="true">→</span>
+                    <div class="causal-node" role="listitem">2. Riesgo (Probabilidad de accidente)</div>
+                    <span class="causal-arrow" aria-hidden="true">→</span>
+                    <div class="causal-node" role="listitem">3. Accidente</div>
+                    <span class="causal-arrow" aria-hidden="true">→</span>
+                    <div class="causal-node" role="listitem">4. Daño (Consecuencia)</div>
+                </div>
+
+                <div class="callout-box callout-legal">
+                    <h3>[Marco Legal] Accidente de Trabajo — Ley Federal del Trabajo (LFT, Art. 474)</h3>
+                    <p>
+                        «Accidente de trabajo es toda lesión orgánica o perturbación funcional, inmediata o posterior, la muerte o la desaparición derivada de un acto delincuencial, producida repentinamente en ejercicio o con motivo del trabajo, cualesquiera que sea el lugar y el tiempo en que se preste.»
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>3. Dinámica 02: Análisis de Video «¡Sin Cinturón, Sin Excusa!»</h2>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa del material audiovisual de reflexión:</figcaption>
+                    <p>
+                        Campaña preventiva de seguridad vial que retrata el impacto humano y emocional tras un siniestro de tránsito cuando no se utiliza el cinturón de seguridad. Muestra la convivencia afectiva cotidiana antes del evento y subraya cómo una omisión preventiva en segundos transforma irreversiblemente la vida del trabajador y de su entorno familiar.
+                    </p>
+                </figure>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 6</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Actos y Condiciones Inseguras →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: ¿POR QUÉ OCURREN LOS ACCIDENTES? ACTOS VS CONDICIONES INSEGURAS
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>1. ¿Por qué ocurren los accidentes? (Fuente: IMSS)</h2>
+                <p>
+                    Los accidentes laborales no ocurren por mala suerte; tienen causas identificables divididas en dos grandes categorías técnicas: <strong>Actos Inseguros</strong> (factor humano) y <strong>Condiciones Inseguras</strong> (factor del entorno).
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Factor Humano</span>
+                        <h3>Actos Inseguros</h3>
+                        <p>
+                            Son las <strong>acciones realizadas por el trabajador</strong>, que omite o viola el método o medidas aceptadas como seguras.
+                        </p>
+                        <h4>Ejemplos típicos (IMSS):</h4>
+                        <ul class="acacia-bullets">
+                            <li>Provocar situaciones de riesgo que ponen en peligro a otras personas.</li>
+                            <li>Usar de manera inapropiada las manos u otras partes del cuerpo.</li>
+                            <li>Llevar a cabo actividades u operaciones sin previo adiestramiento.</li>
+                            <li>Operar equipos sin autorización.</li>
+                            <li>Limpiar, engrasar o reparar maquinaria cuando se encuentra en movimiento.</li>
+                            <li>No usar el equipo de protección personal (EPP).</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Factor del Entorno</span>
+                        <h3>Condiciones Inseguras (Condiciones Peligrosas)</h3>
+                        <p>
+                            Son las <strong>situaciones o circunstancias peligrosas</strong> que derivan de los elementos que conforman el medio ambiente laboral y pueden hacer posible la ocurrencia de un accidente, enfermedad de trabajo o daño material.
+                        </p>
+                        <h4>Ejemplos típicos (IMSS):</h4>
+                        <ul class="acacia-bullets">
+                            <li>Métodos de trabajo y procedimientos de trabajo incorrectos.</li>
+                            <li>Defectos en los equipos, maquinarias, herramientas de trabajo e instalaciones.</li>
+                            <li>Incorrecta colocación de los materiales o productos en las áreas de trabajo.</li>
+                            <li>Maquinarias y herramientas en mal estado.</li>
+                            <li>Instalaciones con deficiente mantenimiento.</li>
+                            <li>Falta de orden y limpieza en las áreas de trabajo.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Entrenamiento Rápido: Clasifica el Factor Causal</h2>
+                <p>
+                    Identifica si cada situación descrita corresponde a un <strong>Acto Inseguro</strong> o a una <strong>Condición Insegura</strong>:
+                </p>
+
+                <div class="classifier-item">
+                    <p><strong>Reactivo A:</strong> Limpiar o engrasar los rodillos de una máquina mientras continúa encendida y en movimiento.</p>
+                    <div class="classifier-actions">
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, true, 'fb-c1')">Acto Inseguro</button>
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, false, 'fb-c1')">Condición Insegura</button>
+                    </div>
+                    <div id="fb-c1" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="classifier-item">
+                    <p><strong>Reactivo B:</strong> Instalaciones eléctricas con aislamiento deteriorado y falta de mantenimiento preventivo.</p>
+                    <div class="classifier-actions">
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, false, 'fb-c2')">Acto Inseguro</button>
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, true, 'fb-c2')">Condición Insegura</button>
+                    </div>
+                    <div id="fb-c2" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="classifier-item">
+                    <p><strong>Reactivo C:</strong> Operar una sierra o montacargas sin contar con autorización ni adiestramiento previo.</p>
+                    <div class="classifier-actions">
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, true, 'fb-c3')">Acto Inseguro</button>
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, false, 'fb-c3')">Condición Insegura</button>
+                    </div>
+                    <div id="fb-c3" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="classifier-item">
+                    <p><strong>Reactivo D:</strong> Pasillos bloqueados por materiales mal colocados y falta de orden y limpieza en el taller.</p>
+                    <div class="classifier-actions">
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, false, 'fb-c4')">Acto Inseguro</button>
+                        <button type="button" class="btn-choice" onclick="clasificarFactor(this, true, 'fb-c4')">Condición Insegura</button>
+                    </div>
+                    <div id="fb-c4" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Objetivo y Marco Legal</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Prevención y Pirámide de Bird →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: CÓMO PREVENIR ACCIDENTES Y PIRÁMIDE DE BIRD
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>1. ¿Cómo prevenir los accidentes de trabajo?</h2>
+                <p>
+                    La gestión preventiva proactiva se sustenta en tres pilares organizacionales clave:
+                </p>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Pilar 01</span>
+                        <h3>Detección Temprana</h3>
+                        <p>
+                            Identificar las señales previas al evento y tomar medidas correctivas antes de que ocurra el contacto con el peligro.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Pilar 02</span>
+                        <h3>Cultura de Reporte</h3>
+                        <p>
+                            Incitar al trabajador para reportar los incidentes (cuasi-accidentes) sin temor a represalias punitivas.
+                        </p>
+                    </article>
+                    <article class="item-card">
+                        <span class="badge-label">Pilar 03</span>
+                        <h3>Confianza Participativa</h3>
+                        <p>
+                            Generar confianza en los trabajadores para que reporten los posibles riesgos observados en sus actividades diarias.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. La Pirámide de Bird (Teoría de la Accidentalidad)</h2>
+                <p>
+                    La <strong>Pirámide de Bird</strong> demuestra la proporcionalidad estadística entre los eventos base (actos y condiciones inseguras e incidentes) y los accidentes graves o mortales. Selecciona cada nivel para analizar su significado preventivo:
+                </p>
+
+                <div class="bird-pyramid" role="group" aria-label="Niveles de la Pirámide de Bird de arriba hacia abajo">
+                    <button type="button" class="bird-tier" style="width: 52%;" onclick="mostrarDetalleBird(1, this)">
+                        <span><strong>Accidente grave:</strong> mortal o con incapacidad permanente</span>
+                        <span class="bird-num">1</span>
+                    </button>
+
+                    <button type="button" class="bird-tier" style="width: 64%;" onclick="mostrarDetalleBird(10, this)">
+                        <span><strong>Accidentes serios:</strong> con pérdida de días laborales</span>
+                        <span class="bird-num">10</span>
+                    </button>
+
+                    <button type="button" class="bird-tier" style="width: 76%;" onclick="mostrarDetalleBird(30, this)">
+                        <span><strong>Accidentes leves:</strong> sin pérdida de días laborales</span>
+                        <span class="bird-num">30</span>
+                    </button>
+
+                    <button type="button" class="bird-tier" style="width: 88%;" onclick="mostrarDetalleBird(600, this)">
+                        <span><strong>Incidentes:</strong> eventos con potencial de accidente sin lesión</span>
+                        <span class="bird-num">600</span>
+                    </button>
+
+                    <button type="button" class="bird-tier" style="width: 100%;" onclick="mostrarDetalleBird(0, this)">
+                        <span><strong>Base de la pirámide:</strong> Actos y/o condiciones inseguras</span>
+                        <span class="bird-num">¿ ?</span>
+                    </button>
+                </div>
+
+                <div id="bird-detail-panel" class="callout-box" role="status" aria-live="polite">
+                    <p>
+                        <strong>Lectura preventiva:</strong> Para evitar que ocurra el <strong>1 accidente grave o mortal</strong> en la cúspide, la intervención debe concentrarse en eliminar los <strong>actos y condiciones inseguras (¿?)</strong> y atender los <strong>600 incidentes</strong> de la base.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Actos y Condiciones</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Ejercicio 02 →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: EJERCICIO 02 - ANÁLISIS GRUPAL DE CASOS (VIDEOS DE COCINA Y TIENDA)
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 02: Análisis Grupal de Casos Audiovisuales</h2>
+                <p>
+                    Analicen con atención las situaciones presentadas en los videos de clase. Para cada escenario identifiquen y clasifiquen:
+                </p>
+                <ol class="acacia-list">
+                    <li><strong>Peligro:</strong> La fuente o condición insegura.</li>
+                    <li><strong>Riesgo:</strong> La exposición o probabilidad de contacto con ese peligro.</li>
+                    <li><strong>Consecuencia:</strong> El daño biológico o lesión física resultante.</li>
+                </ol>
+            </div>
+
+            <!-- Caso Video 1: Cocina Industrial -->
+            <article class="scenario-box">
+                <h3>Video 1: Cocina Industrial (Derrame de Aceite / Agua Hirviendo)</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa del Video 1:</figcaption>
+                    <p>
+                        Una cocinera vestida con filipina blanca trabaja en una cocina comercial con estufas encendidas y ollas con líquido hirviendo. Al desplazarse apresuradamente cargando una olla caliente sobre un piso con líquido derramado sin señalizar y sin calzado antiderrapante adecuado, pierde el equilibrio y cae vertiendo el líquido caliente sobre sí misma.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="vid1-peligro">1) Identifica el Peligro (fuente o condición insegura):</label>
+                    <select id="vid1-peligro">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="ok">Piso resbaladizo con líquido derramado y olla con líquido a alta temperatura</option>
+                        <option value="no1">Quemaduras de segundo y tercer grado en rostro y brazos</option>
+                        <option value="no2">Resbalar mientras transporta la olla</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="vid1-riesgo">2) Identifica el Riesgo (exposición o probabilidad de contacto):</label>
+                    <select id="vid1-riesgo">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="no1">El aceite o agua hirviendo dentro de la olla</option>
+                        <option value="ok">Probabilidad de caída al mismo nivel y derrame térmico sobre el cuerpo al transitar</option>
+                        <option value="no2">Traumatismo craneoencefálico</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="vid1-consecuencia">3) Identifica la Consecuencia (daño biológico o lesión física):</label>
+                    <select id="vid1-consecuencia">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="no1">Falta de limpieza del piso en la cocina</option>
+                        <option value="ok">Quemaduras térmicas graves, escaldaduras y contusiones por caída</option>
+                        <option value="no2">Caminar sin precaución</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarVideo(1)">Comprobar Video 1</button>
+                <div id="res-vid-1" class="feedback-panel" role="status" aria-live="polite"></div>
+            </article>
+
+            <!-- Caso Video 2: Tienda Comercial / Escalera de Tijera -->
+            <article class="scenario-box">
+                <h3>Video 2: Tienda de Ropa (Trabajo en Altura sobre Escalera de Tijera)</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa del Video 2:</figcaption>
+                    <p>
+                        En el interior de una tienda departamental con iluminación de rieles en el techo, una empleada sube hasta el último peldaño superior de una escalera de tijera metálica para colgar un cartel promocional con el texto en inglés <span lang="en">"SALE"</span>. Trabaja sin punto de apoyo ni supervisión mientras otra compañera atiende en el mostrador inferior; al estirarse lateralmente pierde el centro de gravedad y cae desde altura.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="vid2-peligro">1) Identifica el Peligro (fuente o condición insegura):</label>
+                    <select id="vid2-peligro">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="no1">Fractura de columna o extremidades</option>
+                        <option value="ok">Trabajo en altura sobre escalera de tijera sin estabilización y pisando el peldaño superior</option>
+                        <option value="no2">Caída libre desde dos metros</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="vid2-riesgo">2) Identifica el Riesgo (exposición o probabilidad de contacto):</label>
+                    <select id="vid2-riesgo">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="ok">Probabilidad de pérdida de equilibrio y caída a distinto nivel al inclinarse en la escalera</option>
+                        <option value="no1">La escalera metálica plegable</option>
+                        <option value="no2">Contusión cerebral</option>
+                    </select>
+                </div>
+
+                <div class="field-block">
+                    <label for="vid2-consecuencia">3) Identifica la Consecuencia (daño biológico o lesión física):</label>
+                    <select id="vid2-consecuencia">
+                        <option value="">-- Selecciona una respuesta --</option>
+                        <option value="no1">Colocar el cartel sin ayuda</option>
+                        <option value="ok">Politraumatismos, fracturas óseas, lesiones craneales o incapacidad permanente</option>
+                        <option value="no2">Exposición a trabajo en altura</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-action" onclick="evaluarVideo(2)">Comprobar Video 2</button>
+                <div id="res-vid-2" class="feedback-panel" role="status" aria-live="polite"></div>
+            </article>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Prevención y Pirámide de Bird</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a ADA 2: Casos Reales →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: ADA 2 - ANÁLISIS DE CASOS REALES (LOBOHOMBO Y LORO PARQUE)
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>ADA 2 (Actividad de Aprendizaje): Análisis de Casos Reales</h2>
+                <p>
+                    En grupos de trabajo (o de manera individual según indicación docente), analicen los siguientes accidentes reales y respondan las preguntas orientadoras fundamentándose en los conceptos de clase y el <strong>marco legal de la Ley Federal del Trabajo (Art. 474)</strong>:
+                </p>
+                <ol class="acacia-list">
+                    <li><strong>El Peligro</strong> (la fuente o condición insegura)</li>
+                    <li><strong>El Riesgo</strong> (la exposición o probabilidad de contacto con ese peligro)</li>
+                    <li><strong>La Consecuencia</strong> (el daño biológico o lesión física resultante)</li>
+                </ol>
+                <div class="callout-box callout-legal">
+                    <p>
+                        <strong>[Advertencia Técnica]</strong> ¡Cuidado! No confundan el <strong>Riesgo</strong> (exposición/probabilidad) con la <strong>Consecuencia</strong> (lesión o daño materializado).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ejemplo 1: Lobohombo -->
+            <article class="scenario-box">
+                <h3>Ejemplo 1: Discoteca Lobohombo (DF, 20 de octubre de 2000)</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa y contexto del Caso 1:</figcaption>
+                    <p>
+                        Fotografía nocturna del incendio estructural en el centro nocturno Lobohombo en la Ciudad de México, donde se observan llamas intensas emergiendo del techo metálico y fachada con el logotipo del establecimiento mientras bomberos y personas observan desde la calle.
+                    </p>
+                    <p>
+                        <strong>Relato técnico:</strong> Un mal mantenimiento en las instalaciones eléctricas ocasionó un cortocircuito que posteriormente se convirtió en incendio. Desafortunadamente, las salidas de emergencia se encontraban bloqueadas y <strong>19 personas murieron</strong> en el incendio.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="ada1-peligro">1) Peligro identificado (fuentes y condiciones inseguras):</label>
+                    <textarea id="ada1-peligro" rows="2" placeholder="Describe las instalaciones eléctricas deficientes, material combustible y salidas de emergencia bloqueadas..."></textarea>
+                </div>
+                <div class="field-block">
+                    <label for="ada1-riesgo">2) Riesgo identificado (exposición y probabilidad):</label>
+                    <textarea id="ada1-riesgo" rows="2" placeholder="Describe la probabilidad de cortocircuito, propagación del fuego, inhalación de humo y atrapamiento..."></textarea>
+                </div>
+                <div class="field-block">
+                    <label for="ada1-consecuencia">3) Consecuencia y fundamentación legal (LFT Art. 474):</label>
+                    <textarea id="ada1-consecuencia" rows="2" placeholder="Describe el daño biológico/físico (fallecimiento de 19 personas por quemaduras/asfixia) y su relación con el Art. 474 de la LFT..."></textarea>
+                </div>
+
+                <button type="button" class="btn-action" onclick="mostrarSolucionADA(1)">Ver Guía de Retroalimentación (Caso Lobohombo)</button>
+                <div id="sol-ada-1" class="feedback-panel" role="status" aria-live="polite">
+                    <p><strong>Referencia técnica esperada:</strong></p>
+                    <ul class="acacia-bullets">
+                        <li><strong>Peligro:</strong> Instalaciones eléctricas en mal estado sin mantenimiento (condición insegura), carga combustible en el inmueble y salidas de emergencia bloqueadas con candados/obstáculos.</li>
+                        <li><strong>Riesgo:</strong> Probabilidad de ignición por cortocircuito, exposición de trabajadores y asistentes al fuego y gases tóxicos, e imposibilidad de evacuación segura.</li>
+                        <li><strong>Consecuencia:</strong> Muerte de 19 personas (incluyendo personal trabajador en ejercicio de sus labores, encuadrado en el Art. 474 de la LFT como accidente de trabajo con resultado fatal) por asfixia y quemaduras graves.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Ejemplo 2: Loro Parque -->
+            <article class="scenario-box">
+                <h3>Ejemplo 2: Loro Parque de Tenerife (24 de diciembre de 2009)</h3>
+                <figure class="scene-description">
+                    <figcaption>Descripción alternativa y contexto del Caso 2:</figcaption>
+                    <p>
+                        Fotografía de un entrenador vestido con traje de neopreno negro y franjas amarillas con el emblema de Loro Parque Tenerife, arrodillado al borde del estanque mientras interactúa con una orca de gran tamaño que mantiene la cabeza fuera del agua.
+                    </p>
+                    <p>
+                        <strong>Relato técnico:</strong> Alexis Martínez, de 29 años, un experimentado entrenador del parque sufrió un ataque por Keto, una orca macho nacida en cautividad en <span lang="en">SeaWorld</span> (EE. UU.) y cedida al parque tinerfeño. Durante un ensayo en las instalaciones de <span lang="en">Orca Ocean</span>, el cetáceo embistió y sumergió al entrenador hasta causarle la muerte por asfixia y traumatismos.
+                    </p>
+                </figure>
+
+                <div class="field-block">
+                    <label for="ada2-peligro">1) Peligro identificado (fuente con potencial de daño):</label>
+                    <textarea id="ada2-peligro" rows="2" placeholder="Describe al cetáceo depredador de gran masa en cautiverio y el entorno acuático profundo..."></textarea>
+                </div>
+                <div class="field-block">
+                    <label for="ada2-riesgo">2) Riesgo identificado (exposición y probabilidad):</label>
+                    <textarea id="ada2-riesgo" rows="2" placeholder="Describe la inmersión directa sin barrera física durante el ensayo..."></textarea>
+                </div>
+                <div class="field-block">
+                    <label for="ada2-consecuencia">3) Consecuencia y fundamentación legal (LFT Art. 474):</label>
+                    <textarea id="ada2-consecuencia" rows="2" placeholder="Describe la lesión/muerte ocurrida en ejercicio del trabajo..."></textarea>
+                </div>
+
+                <button type="button" class="btn-action" onclick="mostrarSolucionADA(2)">Ver Guía de Retroalimentación (Caso Loro Parque)</button>
+                <div id="sol-ada-2" class="feedback-panel" role="status" aria-live="polite">
+                    <p><strong>Referencia técnica esperada:</strong></p>
+                    <ul class="acacia-bullets">
+                        <li><strong>Peligro:</strong> Cetáceo depredador de varias toneladas de peso en cautiverio (Keto) y cuerpo de agua profundo.</li>
+                        <li><strong>Riesgo:</strong> Exposición directa del trabajador dentro del agua junto al animal sin barrera física ni protocolo de rescate inmediato ante conductas agresivas.</li>
+                        <li><strong>Consecuencia:</strong> Muerte del entrenador por asfixia por inmersión y politraumatismos severos producidos repentinamente en ejercicio y con motivo de su trabajo (criterio equivalente al Art. 474 de la LFT).</li>
+                    </ul>
+                </div>
+            </article>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Ejercicio 02</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Ver Pautas ACACIA y Contacto Docente →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: CUMPLIMIENTO ACACIA / UDL Y DATOS INSTITUCIONALES UADY
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>1. Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 cumple con los criterios de diseño accesible establecidos por el Proyecto ACACIA (Gutiérrez y Restrepo &amp; Martínez Rodríguez) y las pautas WCAG:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Matriz de cumplimiento de accesibilidad digital aplicada a la Sesión 02</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación en esta Sesión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable hasta 28 px, garantizando legibilidad óptima para baja visión.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independencia del color y alto contraste</strong></td>
+                                <td>Ningún dato depende solo de rojo, verde o naranja; se utilizan etiquetas textuales, bordes diferenciados y modos Estándar, Oscuro y Alto Contraste AAA.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Marcado semántico de idioma</strong></td>
+                                <td>Etiquetas <code>lang="en"</code> en términos en inglés (<span lang="en">Sale</span>, <span lang="en">SeaWorld</span>, <span lang="en">Orca Ocean</span>) para correcta síntesis de voz.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Descripciones alternativas completas</strong></td>
+                                <td>Todos los casos visuales (Dinámica 02, videos de cocina y tienda, Lobohombo y Loro Parque) disponen de descripción textual completa en <code>&lt;figure&gt;</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación por teclado y voz</strong></td>
+                                <td>Soporte para <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre pestañas y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Datos Institucionales y Contacto Docente</h2>
+                <div class="callout-box">
+                    <p><strong>Institución:</strong> Universidad Autónoma de Yucatán (UADY) — Facultad de Química</p>
+                    <p><strong>Asignatura:</strong> Seguridad e Higiene Laboral · Unidad I · Sesión 02</p>
+                    <p><strong>Contacto docente:</strong> <a href="mailto:Jose.ferrer@correo.uady.mx" style="color: var(--brand-primary); font-weight: 700;">Jose.ferrer@correo.uady.mx</a></p>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: ADA 2 Casos Reales</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 6;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas (Flecha Izquierda / Derecha / Inicio / Fin)
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Clasificador Acto vs Condición Insegura
+        function clasificarFactor(btn, esCorrecto, feedbackId) {
+            const container = btn.parentElement;
+            container.querySelectorAll('.btn-choice').forEach(b => {
+                b.classList.remove('is-correct', 'is-incorrect');
+            });
+            const fb = document.getElementById(feedbackId);
+            fb.classList.add('show');
+
+            if (esCorrecto) {
+                btn.classList.add('is-correct');
+                fb.innerHTML = '<strong>[Correcto]</strong> Clasificación acertada conforme a los criterios del IMSS.';
+            } else {
+                btn.classList.add('is-incorrect');
+                fb.innerHTML = '<strong>[Incorrecto]</strong> Recuerda: el <em>acto inseguro</em> es una acción u omisión humana; la <em>condición insegura</em> es una falla o riesgo en el entorno, equipo o instalación.';
+            }
+        }
+
+        // Pirámide de Bird Interactiva
+        function mostrarDetalleBird(nivel, btn) {
+            document.querySelectorAll('.bird-tier').forEach(el => el.classList.remove('selected'));
+            btn.classList.add('selected');
+            const panel = document.getElementById('bird-detail-panel');
+
+            const mensajes = {
+                1: '<strong>Nivel 1 (Cúspide):</strong> Representa <strong>1 accidente grave</strong> (mortal o con incapacidad permanente). Es el desenlace visible de cientos de eventos previos no atendidos.',
+                10: '<strong>Nivel 10:</strong> Representa <strong>10 accidentes serios</strong> que ocasionan incapacidad temporal con pérdida de días laborales.',
+                30: '<strong>Nivel 30:</strong> Representa <strong>30 accidentes leves</strong> que requieren primeros auxilios o atención médica sin pérdida de días.',
+                600: '<strong>Nivel 600:</strong> Representa <strong>600 incidentes</strong> (cuasi-accidentes sin lesión). Reportarlos permite intervenir antes de que escalen.',
+                0: '<strong>Base (¿?):</strong> Representa miles de <strong>actos y condiciones inseguras</strong> cotidianas. Eliminar esta base derrumba toda la pirámide de accidentalidad.'
+            };
+            panel.innerHTML = `<p>${mensajes[nivel]}</p>`;
+        }
+
+        // Evaluación Ejercicio 02 (Videos)
+        function evaluarVideo(num) {
+            const p = document.getElementById(`vid${num}-peligro`).value;
+            const r = document.getElementById(`vid${num}-riesgo`).value;
+            const c = document.getElementById(`vid${num}-consecuencia`).value;
+            const panel = document.getElementById(`res-vid-${num}`);
+
+            panel.classList.add('show');
+
+            if (!p || !r || !c) {
+                panel.innerHTML = '<strong>[Aviso]</strong> Selecciona una opción en Peligro, Riesgo y Consecuencia antes de comprobar.';
+                return;
+            }
+
+            if (p === 'ok' && r === 'ok' && c === 'ok') {
+                panel.innerHTML = '<strong>[Correcto] Excelente análisis:</strong> Diferenciaste con exactitud la condición/fuente insegura (Peligro), la probabilidad de exposición (Riesgo) y el daño físico resultante (Consecuencia).';
+            } else {
+                let notas = [];
+                if (p !== 'ok') notas.push('Revisa el <strong>Peligro</strong>: identifica la fuente o condición insegura presente.');
+                if (r !== 'ok') notas.push('Revisa el <strong>Riesgo</strong>: identifica la probabilidad de caída o contacto.');
+                if (c !== 'ok') notas.push('Revisa la <strong>Consecuencia</strong>: identifica el daño biológico o lesión física.');
+                panel.innerHTML = '<strong>[Revisión sugerida]</strong><ul class="acacia-bullets" style="margin-top:0.5rem;"><li>' + notas.join('</li><li>') + '</li></ul>';
+            }
+        }
+
+        // Mostrar retroalimentación ADA 2
+        function mostrarSolucionADA(num) {
+            const panel = document.getElementById(`sol-ada-${num}`);
+            panel.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
